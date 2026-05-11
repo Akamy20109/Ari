@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tú solo sigue, Noha</title>
+
+<style>
+
+:root{
+    --white:#ffffff;
+    --soft-blue:#d8e2ec;
+    --dark:#5b6770;
+    --gold:#c8a96b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg, #ffffff, #eef3f7);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:var(--dark);
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.95);
+    border:2px solid var(--gold);
+    border-radius:28px;
+    padding:45px 30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    position:relative;
+}
+
+h1{
+    font-size:2rem;
+    margin-bottom:18px;
+    color:#4e5b63;
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.7;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    border-radius:16px;
+    background:var(--soft-blue);
+    color:#42515c;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid transparent;
+}
+
+button:hover{
+    transform:scale(1.03);
+    border:2px solid var(--gold);
+    background:white;
+}
+
+.hidden{
+    display:none;
+}
+
+.answers button{
+    width:100%;
+    margin:10px 0;
+}
+
+.feedback{
+    margin-top:18px;
+    color:#7d5d28;
+    min-height:40px;
+    font-weight:bold;
+}
+
+/* HACK SCREEN */
+
+.hack-screen{
+    position:fixed;
+    inset:0;
+    background:black;
+    color:#00ff6a;
+    padding:20px;
+    font-family:monospace;
+    overflow:hidden;
+    z-index:9999;
+}
+
+.hack-title{
+    font-size:2rem;
+    color:red;
+    margin-bottom:25px;
+    animation:glitch .12s infinite;
+}
+
+.hack-text{
+    font-size:1rem;
+    line-height:1.5;
+    white-space:pre-line;
+}
+
+@keyframes glitch{
+    0%{transform:translate(2px,0);}
+    25%{transform:translate(-2px,2px);}
+    50%{transform:translate(2px,-2px);}
+    75%{transform:translate(-2px,0);}
+    100%{transform:translate(2px,2px);}
+}
+
+.loading-bar{
+    width:100%;
+    height:18px;
+    border:1px solid #00ff6a;
+    margin-top:25px;
+}
+
+.loading{
+    height:100%;
+    width:0%;
+    background:#00ff6a;
+    animation:load 4s linear forwards;
+}
+
+@keyframes load{
+    from{width:0%;}
+    to{width:100%;}
+}
+
+.final-message{
+    margin-top:15px;
+    color:#7d5d28;
+}
+
+@media(max-width:600px){
+
+    .container{
+        padding:35px 20px;
+    }
+
+    h1{
+        font-size:1.6rem;
+    }
+
+    p{
+        font-size:1rem;
+    }
+
+    button{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- BIENVENIDA -->
+
+    <div id="welcome-section">
+
+        <h1>Bienvenido</h1>
+
+        <p id="phrase-text">
+            Presiona el botón para comenzar
+        </p>
+
+        <button onclick="nextPhrase()">
+            Continuar
+        </button>
+
+    </div>
+
+    <!-- QUIZ -->
+
+    <div id="quiz-section" class="hidden">
+
+        <h1>Sorpresa, pequeño examen</h1>
+
+        <div id="question-container"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+    </div>
+
+    <!-- FINAL -->
+
+    <div id="final-section" class="hidden">
+
+        <h1>Felicidades</h1>
+
+        <p>
+            Terminaste el pequeño examen correctamente.
+        </p>
+
+        <p class="final-message">
+            Si llegaste hasta aquí, mándame un sticker de jojos para no perder racha
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+/* FRASES */
+
+const phrases = [
+"Bueno, Noha, ya sabes quien soy pero conociendo lo despistado que eres",
+"Espero y tengas en mente que soy Mari, espero...",
+"Ay, ya que, ignora eso. Te quiero",
+"Horario de bebé, MUAJAJAJA",
+"ESPERATE, NO TE CREAS, NOHA"
+];
+
+let currentPhrase = 0;
+
+function nextPhrase(){
+
+    const phraseText = document.getElementById("phrase-text");
+
+    if(currentPhrase < phrases.length){
+
+        phraseText.innerText = phrases[currentPhrase];
+        currentPhrase++;
+
+    } else {
+
+        startHackSimulation();
+
+    }
+}
+
+/* SIMULACIÓN */
+
+function startHackSimulation(){
+
+    const hackScreen = document.createElement("div");
+
+    hackScreen.classList.add("hack-screen");
+
+    hackScreen.innerHTML = `
+
+        <div class="hack-title">
+            DISPOSITIVO COMPROMETIDO
+        </div>
+
+        <div class="hack-text">
+
+Conectando con servidor externo...
+
+Extrayendo información...
+
+Acceso concedido.
+
+Copiando archivos privados...
+
+Sincronizando dispositivo...
+
+Cámara habilitada.
+
+Micrófono habilitado.
+
+Ubicación detectada.
+
+Finalizando proceso...
+
+        </div>
+
+        <div class="loading-bar">
+            <div class="loading"></div>
+        </div>
+
+    `;
+
+    document.body.appendChild(hackScreen);
+
+    setTimeout(() => {
+
+        hackScreen.remove();
+
+        const welcome = document.getElementById("welcome-section");
+
+        welcome.innerHTML = `
+
+            <h1>Era broma</h1>
+
+            <p>
+                te quiero mucho, Noha
+            </p>
+
+            <button onclick="startQuiz()">
+                Continuar
+            </button>
+
+        `;
+
+    }, 4000);
+
+}
+
+/* PREGUNTAS */
+
+const questions = [
+
+{
+    question:"¿Quién es mi cantante favorita?",
+    answers:[
+        {
+            text:"Ado",
+            correct:true
+        },
+        {
+            text:"Mon laferte",
+            correct:false
+        }
+    ],
+    after:"yes, bien hecho, espero y no te hayas equivocado"
+},
+
+{
+    question:"¿Me haces espagetti verde? cara chillona",
+    answers:[
+        {
+            text:"Shi, obvio que shi",
+            correct:true
+        },
+        {
+            text:"No, obvio que no",
+            correct:false
+        }
+    ],
+    after:"Eso pensé le mira con cara de sospecha"
+},
+
+{
+    question:"¿Cuál es mi frase favorita matemática que está en mi bio de discord?",
+    answers:[
+        {
+            text:"No sé",
+            correct:true
+        },
+        {
+            text:"Botón de skip",
+            correct:false
+        }
+    ],
+    after:"Bafta, si yo no recuerdo, tú no vas a saber"
+}
+
+];
+
+let currentQuestion = 0;
+
+/* INICIAR QUIZ */
+
+function startQuiz(){
+
+    document.getElementById("welcome-section").classList.add("hidden");
+
+    document.getElementById("quiz-section").classList.remove("hidden");
+
+    showQuestion();
+
+}
+
+/* MOSTRAR PREGUNTA */
+
+function showQuestion(){
+
+    const container = document.getElementById("question-container");
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.innerText = "";
+
+    const q = questions[currentQuestion];
+
+    container.innerHTML = `
+
+        <p>
+            ${q.question}
+        </p>
+
+        <div class="answers">
+
+            ${q.answers.map(answer => `
+
+                <button onclick="selectAnswer(${answer.correct})">
+
+                    ${answer.text}
+
+                </button>
+
+            `).join("")}
+
+        </div>
+
+    `;
+
+}
+
+/* RESPUESTAS */
+
+function selectAnswer(correct){
+
+    const feedback = document.getElementById("feedback");
+
+    if(correct){
+
+        feedback.innerText = questions[currentQuestion].after;
+
+        setTimeout(() => {
+
+            currentQuestion++;
+
+            if(currentQuestion < questions.length){
+
+                showQuestion();
+
+            } else {
+
+                finishQuiz();
+
+            }
+
+        }, 2200);
+
+    } else {
+
+        feedback.innerText = "Respuesta incorrecta. Vuelve a intentarlo.";
+
+    }
+
+}
+
+/* FINAL */
+
+function finishQuiz(){
+
+    document.getElementById("quiz-section").classList.add("hidden");
+
+    document.getElementById("final-section").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
